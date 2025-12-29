@@ -2,7 +2,7 @@
     "file_meta_data": {
         "file": "reference_materials.json",
         "author": "aschauer@uw.edu",
-        "modification_date": "2025.02.23",
+        "modification_date": "2025.12.29",
         "ChangeLog": {
             "v0.1": {
                 "changes": "created with only water reference materials"
@@ -75,6 +75,45 @@
             },
             "v2025.02.23": {
                 "changes": "added 33S placeholders for most sodium sulfates"
+            },
+            "v2025.03.04": {
+                "changes": "changed SodSul-2, -4, -6, -8 d18O and d34S to UW values, 33 and 36 still Savarino; d17O is 0.52*d18O"
+            },
+            "v2025.03.06": {
+                "changes": "added S-MIF-1 and -2"
+            },
+            "v2025.04.18": {
+                "changes": "for every reference material in the file, I made names[0] equal to the name of the standard with the same characters and case. Other members of names include alternative forms, for example IAEAC1 and IAEA-C1"
+            },
+            "v2025.05.08": {
+                "changes": "added Sirfer Bovine (NIST8414)"
+            },
+            "v2025.06.05": {
+                "changes": "added more alias members to sodium sulfates"
+            },
+            "v2025.06.08": {
+                "changes": "ensured proper material name for all sodium sulfates so ruby.Rmd would recognize them"
+            },
+            "v2025.06.23": {
+                "changes": "added color and marker to some carbonates for psi cleaning code"
+            },
+            "v2025.07.28": {
+                "changes": "added names from the people_samples_names.json lists; removed CDES key and pushed all CDES gases to be just under gases such that they are at the same level as each carbonate in carbonates"
+            },
+            "v2025.09.08": {
+                "changes": "updated SodSul-2, SodSul-4, SodSul-6, and SodSul-8 d34S values according to 250903 excel file and interlab calibration"
+            },
+            "v2025.10.09": {
+                "changes": "updated waters, values for KD2, CIW, and HW plus a 17O value for USGSPR1"
+            },
+            "v2025.10.21": {
+                "changes": "added EN1000 to gases for clumped isotope calibration"
+            },
+            "v2025.11.10": {
+                "changes": "updated d34S values for SodSul- suite...again"
+            },
+            "v2025.12.29": {
+                "changes": "updated d18O values for for S-MIF-1 and S-MIF-2"
             }
         },
         "Literature": {
@@ -84,6 +123,7 @@
             "Fiebig et al. 2019": "https://doi.org/10.1016/j.chemgeo.2019.05.019",
             "Fiebig et al. 2021": "https://doi.org/10.1016/j.gca.2021.07.012",
             "Fiebig et al. 2024": "https://doi.org/10.1016/j.chemgeo.2024.122382",
+            "Geng et al. 2019": "https://doi.org/10.1039/C8JA00451J",
             "Gonfiantini et al., 1995": "IAEA-TECDOC-825",
             "Moon et al., 2024": "https://pubs.acs.org/doi/10.1021/acsestair.3c00023",
             "Schoenemann et al. 2013": "https://doi.org/10.1002/rcm.6486",
@@ -99,7 +139,7 @@
             "notes": "values from IAEA https://analytical-reference-materials.iaea.org/iaea-603"
         },
         "NBS19": {
-            "names": ["NBS-19", "NBS_19", "NBS 19", "NBS19"],
+            "names": ["NBS19", "NBS-19", "NBS_19", "NBS 19"],
             "material": "limestone",
             "d13C": 1.95,
             "d18O_vpdb": -2.2,
@@ -107,14 +147,14 @@
             "notes": "values from CIAAW"
         },
         "LSVEC": {
-            "names": ["L-SVEC", "L_SVEC", "L SVEC", "LSVEC"],
+            "names": ["LSVEC", "L-SVEC", "L_SVEC", "L SVEC"],
             "material": "Lithium carbonate",
             "d13C": -46.6,
             "d18O_vsmow": 3.69,
             "notes": "values from CIAAW; lithium carbonate does not have an accepted d18O"
         },
         "NBS18": {
-            "names": ["NBS-18", "NBS_18", "NBS 18", "NBS18"],
+            "names": ["NBS18", "NBS-18", "NBS_18", "NBS 18"],
             "material": "carbonatite",
             "d13C": -5.01,
             "d18O_vpdb": -23.01,
@@ -122,7 +162,7 @@
             "notes": "values from CIAAW"
         },
         "IAEAC1": {
-            "names": ["IAEA-C1", "IAEA_C1", "IAEA C1", "IAEAC1"],
+            "names": ["IAEAC1", "IAEA-C1", "IAEA_C1", "IAEA C1", "C1", "IAEA-C1-C1"],
             "material": "",
             "d13C": 2.45,
             "d13Csd": 0.01,
@@ -132,11 +172,13 @@
             "D47se": 0.0025,
             "D48": null,
             "D48se": null,
+            "color": "white",
+            "marker": "circle",
             "notes":"d13C and d18O are from Bernasconi et al. 2018 Table 5, mean of MIT and ETH; D47 from Bernasconi et al. 2021 Figure 4"
         },
         "IAEAC2": {
-            "names": ["IAEA-C2", "IAEA_C2", "IAEA C2", "IAEAC2"],
-            "material": "",
+            "names": ["IAEAC2", "IAEA-C2", "IAEA_C2", "IAEA C2", "C2", "IAEA-2", "IEAC2"],
+            "material": "Travertine",
             "d13C": -8.26,
             "d13Csd": 0.02,
             "d18O_vpdb": -8.97,
@@ -145,17 +187,87 @@
             "D47se": 0.0030,
             "D48": null,
             "D48se": null,
+            "color": "tan",
+            "marker": "circle",
             "notes": "d13C and d18O are from Bernasconi et al. 2018 Table 5, mean of MIT and ETH; D47 from Bernasconi et al. 2021 Figure 4"
         },
-        "IAEAC2-PC": {
-            "names": ["IAEAC2-PC-100", "IAEAC2-PC-75", "IAEAC2-PC-50", "IAEAC2-PC-25", "IAEAC2-PC-15", "IAEAC2-PC-10", "IAEAC2-PC-5", "IAEAC2-PC-1",
-                      "PC100-C2", "PC75-C2", "PC50-C2", "PC25-C2", "PC15-C2", "PC10-C2", "PC5-C2", "PC1-C2",
-                      "C2-PC-100","C2-PC-75","C2-PC-50","C2-PC-25","C2-PC-15","C2-PC-10","C2-PC-5","C2-PC-1"],
-            "material": "sand plus IAEA-C2",
+        "IAEAC2_PC10": {
+            "names": ["IAEAC2_PC10", "PC10_C2", "PC10-C2", "PC-10"],
+            "material": "10% carbonate, sand plus IAEA-C2",
+            "d13C": -8.26,
+            "d13Csd": 0.02,
+            "d18O_vpdb": -8.97,
+            "d18Osd": 0.05,
+            "D47": 0.6409,
+            "D47se": 0.0030,
+            "D48": null,
+            "D48se": null,
+            "color": "tan",
+            "marker": "circle",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the IAEA-C2 carbonate"
+        },
+        "IAEAC2_PC25": {
+            "names": ["IAEAC2_PC25", "PC25_C2", "PC25-C2", "PC-25", "IAEAC2-PC-25"],
+            "material": "25% carbonate, sand plus IAEA-C2",
+            "d13C": -8.26,
+            "d13Csd": 0.02,
+            "d18O_vpdb": -8.97,
+            "d18Osd": 0.05,
+            "D47": 0.6409,
+            "D47se": 0.0030,
+            "D48": null,
+            "D48se": null,
+            "color": "tan",
+            "marker": "circle",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the IAEA-C2 carbonate"
+        },
+        "IAEAC2_PC50": {
+            "names": ["IAEAC2_PC50", "PC50_C2", "PC50-C2", "PC-50", "IAEAC2-PC-50"],
+            "material": "50% carbonate, sand plus IAEA-C2",
+            "d13C": -8.26,
+            "d13Csd": 0.02,
+            "d18O_vpdb": -8.97,
+            "d18Osd": 0.05,
+            "D47": 0.6409,
+            "D47se": 0.0030,
+            "D48": null,
+            "D48se": null,
+            "color": "tan",
+            "marker": "circle",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the IAEA-C2 carbonate"
+        },
+        "IAEAC2_PC75": {
+            "names": ["IAEAC2_PC75", "PC75_C2", "PC75-C2", "PC-75", "IAEAC2-PC-75"],
+            "material": "75% carbonate, sand plus IAEA-C2",
+            "d13C": -8.26,
+            "d13Csd": 0.02,
+            "d18O_vpdb": -8.97,
+            "d18Osd": 0.05,
+            "D47": 0.6409,
+            "D47se": 0.0030,
+            "D48": null,
+            "D48se": null,
+            "color": "tan",
+            "marker": "circle",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the IAEA-C2 carbonate"
+        },
+        "IAEAC2_PC100": {
+            "names": ["IAEAC2_PC100", "PC100_C2", "PC100-C2", "PC-100", "IAEAC2-PC-100"],
+            "material": "100% carbonate, IAEA-C2, part of the partial sand and IAEA-C2 mixture family",
+            "d13C": -8.26,
+            "d13Csd": 0.02,
+            "d18O_vpdb": -8.97,
+            "d18Osd": 0.05,
+            "D47": 0.6409,
+            "D47se": 0.0030,
+            "D48": null,
+            "D48se": null,
+            "color": "tan",
+            "marker": "circle",
             "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the IAEA-C2 carbonate"
         },
         "ETH1": {
-            "names": ["ETH-1", "ETH_1", "ETH 1", "ETH1"],
+            "names": ["ETH1", "ETH-1", "ETH_1", "ETH 1"],
             "material": "",
             "d13C": 2.02,
             "d13Csd": 0.03,
@@ -165,10 +277,12 @@
             "D47se": 0.0016,
             "D48": 0.1277,
             "D48se": 0.0015,
+            "color": [255, 51, 230],
+            "marker": "circle",
             "notes": "d13C and d18O are from Bernasconi et al. 2018 Table 4 Average column; D47 from Bernasconi et al. 2021 Table 1; D48 from Fiebig et al. 2024"
         },
         "ETH2": {
-            "names": ["ETH-2", "ETH_2", "ETH 2", "ETH2"],
+            "names": ["ETH2", "ETH-2", "ETH_2", "ETH 2"],
             "material": "",
             "d13C": -10.17,
             "d13Csd": 0.06,
@@ -178,10 +292,12 @@
             "D47se": 0.0015,
             "D48": 0.1299,
             "D48se": 0.0016,
+            "color": [255, 102, 153],
+            "marker": "square",
             "notes": "d13C and d18O are from Bernasconi et al. 2018 Table 4 Average column; D47 from Bernasconi et al. 2021 Table 1; D48 from Fiebig et al. 2019"
         },
         "ETH3": {
-            "names": ["ETH-3", "ETH_3", "ETH 3", "ETH3"],
+            "names": ["ETH3", "ETH-3", "ETH_3", "ETH 3"],
             "material": "",
             "d13C": 1.71,
             "d13Csd": 0.02,
@@ -191,10 +307,12 @@
             "D47se": 0.0014,
             "D48": 0.270,
             "D48se": 0.033,
+            "color": [255, 153, 77],
+            "marker": "inverted_triangle",
             "notes": "d13C and d18O are from Bernasconi et al. 2018 Table 4 Average column; D47 from Bernasconi et al. 2021 Table 1; D48 from Fiebig et al. 2019; read Fiebig et al 2024 to learn about nitrate contamination"
         },
         "ETH4": {
-            "names": ["ETH-4", "ETH_4", "ETH 4", "ETH4"],
+            "names": ["ETH4", "ETH-4", "ETH_4", "ETH 4", "EHT4"],
             "material": "",
             "d13C": -10.20,
             "d13Csd": 0.03,
@@ -204,10 +322,12 @@
             "D47se": 0.0021,
             "D48": 0.2041,
             "D48se": 0.0071,
+            "color": [255, 204, 0],
+            "marker": "triangle",
             "notes": "d13C and d18O are from Bernasconi et al. 2018 Table 4 Average column; D47 from Bernasconi et al. 2021 Figure 4; D48 from Fiebig et al. 2024"
         },
         "Merck": {
-            "names": ["MERCK"],
+            "names": ["Merck", "MERCK", "MERK"],
             "material": "",
             "d13C": -41.97,
             "d13Csd": 0.11,
@@ -217,6 +337,8 @@
             "D47se": 0.0048,
             "D48": null,
             "D48se": null,
+            "color": "cyan",
+            "marker": "diamond",
             "notes": "d13C and d18O are from Bernasconi et al. 2021 Table_S1_InterCarb_data.csv and exclude the two high d18O samples; D47 from Bernasconi et al. 2021 Figure 4"
         },
         "GU1": {
@@ -230,6 +352,8 @@
             "D47se": 0.0008,
             "D48": -0.3998,
             "D48se": 0.0043,
+            "color": "blue",
+            "marker": "diamond",
             "notes": "GU1, first described by Fiebig et al. (2021) , is a synthetic calcite produced on an industrial scale by injection of CO2 into a high-pH Ca (OH)2-saturated solution.; Δ47_CDES 90 and Δ48_CDES 90, D47 and D48 accepted value from Fiebig et al 2024"
         },
         "Coral": {
@@ -239,6 +363,8 @@
             "d18O_vpdb": -4.50,
             "D47": null,
             "D48": null,
+            "color": "white",
+            "marker": "triangle",
             "notes": ""            
         },
         "C64": {
@@ -248,11 +374,74 @@
             "d18O_vpdb": -15.54,
             "D47": null,
             "D48": null,
+            "color": "white",
+            "marker": "square",
             "notes": ""            
         },
-        "C64-PC": {
-            "names": ["C64-PC-100", "C64-PC-75", "C64-PC-50", "C64-PC-25", "C64-PC-10", "C64-PC-1"],
-            "material": "sand plus C64",
+        "C64_PC1": {
+            "names": ["C64_PC1", "C64-PC-1"],
+            "material": "1% carbonate, sand plus C64",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
+        },
+        "C64_PC10": {
+            "names": ["C64_PC10", "C64-PC-10"],
+            "material": "10% carbonate, sand plus C64",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
+        },
+        "C64_PC25": {
+            "names": ["C64_PC25", "C64-PC-25"],
+            "material": "25% carbonate, sand plus C64",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
+        },
+        "C64_PC50": {
+            "names": ["C64_PC50", "C64-PC-50"],
+            "material": "50% carbonate, sand plus C64",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
+        },
+        "C64_PC75": {
+            "names": ["C64_PC75", "C64-PC-75"],
+            "material": "75% carbonate, sand plus C64",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
+        },
+        "C64_PC100": {
+            "names": ["C64_PC100", "C64-PC-100"],
+            "material": "100% carbonate, part of the C64 sand plus carbonate family",
+            "d13C": -2.05,
+            "d18O_vpdb": -15.54,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
             "notes": "this is a percent carbonate standard made with a mixture of acid-washed, muffled, pulverized sand plus the C64 carbonate"
         },
         "C1": {
@@ -262,7 +451,7 @@
             "d18O_vpdb": -0.42,
             "D47": null,
             "D48": null,
-            "notes": "values as of 120216 from ReferenceMaterial_Carbonates_IsoLab_vs_NIST.txt - run kiel_refmat_nist.m"
+            "notes": "values as of 120216 from ReferenceMaterial_Carbonates_IsoLab_vs_NIST.txt - run kiel_refmat_nist.m; changed name to old_C1, we probably won't be using this standard anymore and folks are called IAEA-C1 C1, which makes for difficult programming"
         },
         "C2": {
             "names": ["C2"],
@@ -271,7 +460,7 @@
             "d18O_vpdb": -16.47,
             "D47": null,
             "D48": null,
-            "notes": "values as of 120216 from ReferenceMaterial_Carbonates_IsoLab_vs_NIST.txt - run kiel_refmat_nist.m"
+            "notes": "values as of 120216 from ReferenceMaterial_Carbonates_IsoLab_vs_NIST.txt - run kiel_refmat_nist.m; changed name to old_C2, we probably won't be using this standard anymore and folks are called IAEA-C2 C2, which makes for difficult programming"
         },
         "CQS2": {
             "names": ["CQS2"],
@@ -290,51 +479,96 @@
             "D47": null,
             "D48": null,
             "notes": "aragonite from Matthieu Carre, values as of 120216 from ReferenceMaterial_Carbonates_IsoLab_vs_NIST.txt - run kiel_refmat_nist.m"
+        },
+        "DAS27": {
+            "names": ["DAS27", "DAS-27", "DAS027"],
+            "material": "dolomite",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "dolomite"
+        },
+        "Ayu0": {
+            "names": ["Ayu0", "Ayu-0", "Ayu_0", "dolomite", "dolomite_grind1"],
+            "material": "dolomite",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "dolomite; this is the original grind with larger particle size but exactly the same parcel of material as Ayu1"
+        },
+        "Ayu1": {
+            "names": ["Ayu1", "Ayu-1", "Ayu_1", "dolomite_grind2", "Maciej"],
+            "material": "dolomite",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "square",
+            "notes": "dolomite"
         }
     },
     "gases": {
-        "SO2": {
-            "working_gas": {
-                "d34S": 3.5
-            }
+        "FC1000": {
+            "names": ["FC1000", "FC-1000", "FC_1000"],
+            "material": "heated fermented corn carbon dioxide",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "white",
+            "marker": "star_dot",
+            "notes": "FC - fermented corn, heated to 1000 *C; CDES - Carbon Dioxide Equilibrium Scale, clumped isotope calibration gas"
         },
-        "CDES":{
-            "FC1000": {
-                "names": ["FC-1000", "FC_1000"],
-                "material": "heated fermented corn carbon dioxide",
-                "d13C": null,
-                "d18O_vpdb": null,
-                "D47": null,
-                "D48": null,
-                "notes": ""
-            },
-            "FCEN4": {
-                "names": ["FC-EN-4", "FC_EN_4"],
-                "material": "fermented corn carbon dioxide equilibrated with evaporatively enriched water at 4*C",
-                "d13C": null,
-                "d18O_vpdb": null,
-                "D47": null,
-                "D48": null,
-                "notes": ""
-            },
-            "FF1000": {
-                "names": ["FF-1000", "FF_1000"],
-                "material": "",
-                "d13C": null,
-                "d18O_vpdb": null,
-                "D47": null,
-                "D48": null,
-                "notes": ""
-            },
-            "FFSP4": {
-                "names": ["FF-SP-4", "FF_SP_4"],
-                "material": "",
-                "d13C": null,
-                "d18O_vpdb": null,
-                "D47": null,
-                "D48": null,
-                "notes": ""
-            }
+        "EN1000": {
+            "names": ["EN1000"],
+            "material": "heated fermented corn carbon dioxide that had previously been equilibrated with enriched water at 4 *C",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "orange",
+            "marker": "star_dot",
+            "notes": "heated fermented corn carbon dioxide that had previously been equilibrated with enriched water at 4 *C; CDES - Carbon Dioxide Equilibrium Scale, clumped isotope calibration gas"
+        },
+        "FCEN4": {
+            "names": ["FCEN4", "FC-EN-4", "FC_EN_4", "FCEN-4", "250204_3_FCEN4", "250206_1_FCEN4", "250206_3_FCEN4"],
+            "material": "fermented corn carbon dioxide equilibrated with evaporatively enriched water at 4*C",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "pink",
+            "marker": "star",
+            "notes": "FC - fermented corn, EN - enriched water, equilibrated at 4*C; CDES - Carbon Dioxide Equilibrium Scale, clumped isotope calibration gas"
+        },
+        "FF1000": {
+            "names": ["FF1000", "FF-1000", "FF_1000", "250106_5_FF1000"],
+            "material": "",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "yellow",
+            "marker": "star_dot",
+            "notes": "FF - fossil fuel, heated to 1000 *C; CDES - Carbon Dioxide Equilibrium Scale, clumped isotope calibration gas"
+        },
+        "FFSP4": {
+            "names": ["FFSP4", "FF-SP-4", "FF_SP_4", "250204_1_FFSP4", "250204_2_FFSP4"],
+            "material": "",
+            "d13C": null,
+            "d18O_vpdb": null,
+            "D47": null,
+            "D48": null,
+            "color": "cyan",
+            "marker": "star",
+            "notes": "FF - fossil fuel, SP - south pole, equilibrated at 4*C; CDES - Carbon Dioxide Equilibrium Scale, clumped isotope calibration gas"
         }
 
     },
@@ -360,17 +594,6 @@
             "fractionN": 0.0952,
             "fractionC": 0.4082,
             "notes": ""},
-        "NIST8542": {"names": ["NIST8542"],
-            "material": "sucrose",
-            "d13C": -10.45,
-            "fractionC": 0.3397,
-            "notes": ""},
-        "NIST8540": {"names": ["NIST8540"],
-            "material": "sucrose",
-            "index": [],
-            "d13C": -32.15,
-            "fractionC": 0.3397,
-            "notes": ""},
         "NIST1547": {"names": ["NIST1547", "uwpl", "uwpl_1", "pl", "peachleaves", "NIST 1547", "peach", "peach leaves", "peach_leaves"],
             "material": "NIST1547 Peach Leaves",
             "d13C": -26.1,
@@ -379,8 +602,30 @@
             "fractionN": 0.0294,
             "d18O": null,
             "d34S": 7.6,
+            "fractionS": null,
             "notes": "https://isolab.ess.washington.edu/resources/standards.php#peach"},
-        "SGR1": {"names": ["SGR_1"],
+        "NIST8414": {"names": ["NIST8414", "Bovine", "SirferBovine", "UU-S-8"],
+            "material": "Bovine Muscle Powder",
+            "index": [],
+            "d13C": null,
+            "fractionC": null,
+            "d15N": null,
+            "fractionN": 0.1375,
+            "d34S": 4.25,
+            "fractionS": 0.00795,
+            "notes": "d34S from SIRFER vial; fractional amounts from NIST8414 certificate"},
+        "NIST8540": {"names": ["NIST8540"],
+            "material": "sucrose",
+            "index": [],
+            "d13C": -32.15,
+            "fractionC": 0.3397,
+            "notes": ""},
+        "NIST8542": {"names": ["NIST8542"],
+            "material": "sucrose",
+            "d13C": -10.45,
+            "fractionC": 0.3397,
+            "notes": ""},
+        "SGR1": {"names": ["SGR1", "SGR_1"],
             "material": "Green River Shale",
             "d15N": 17.4,
             "d13C": null,
@@ -463,7 +708,7 @@
     },
     "other": {
         "IAEAS4": {
-            "names": [],
+            "names": ["IAEAS4"],
             "material": "Elemental sulfur",
             "fractionS": 1,
             "d34S": 16.90,
@@ -472,14 +717,14 @@
     "sulfates": {
         "IAEASO5": {
             "names": ["IAEASO5", "IAEA-SO-5", "IAEA-S-5"],
-            "material": "Barium Sulfate",
+            "material": "Barium sulfate",
             "fractionS": 0.13739,
             "d34S": 0.49,
             "notes": "value as of 201030 from ciaaw.org"
         },
         "IAEASO6":{
             "names": ["IAEASO6", "IAEA-SO-6", "IAEA-S-6"],
-            "material": "Barium Sulfate",
+            "material": "Barium sulfate",
             "fractionS": 0.13739,
             "d34S": -34.05,
             "notes": "value as of 201030 from ciaaw.org"
@@ -494,7 +739,7 @@
         },
         "BaSO4": {
             "names": ["BaSO4", "IsoLab_BaSO4", "Ba100", "IsoLab_Ba100"],
-            "material": "Original Barium Sulfate from Julien Foriel era",
+            "material": "Original Barium sulfate from Julien Foriel era",
             "fractionO": 0.2742,
             "fractionS": 0.13739,
             "d18O": 10.51,
@@ -503,7 +748,7 @@
             "notes": "d34S value as of 161117 from reference_material_S.m, d18O from a calibration run on Lorax April 26, 2023, measured as CO versus vsmow and slap waters in silver capsules, "
         },
         "Sulf_alpha": {
-            "names": ["Sulf_alpha", "Sulf-alpha"],
+            "names": ["Sulf_alpha", "Sulf-alpha", "S-alpha", "S_alpha"],
             "material": "Sodium sulfate",
             "fractionO": 0.4506,
             "d17O": -2.86,
@@ -515,7 +760,7 @@
             "notes": "Designer sodium sulfate from the Helen Amos era (https://isolab.ess.washington.edu/resources/labnotebook/sulfate-oxygen-standards_2009.php), oxygen isotope values from Moon et al. 2024"
         },
         "Sulf_beta": {
-            "names": ["Sulf_beta", "Sulf-beta"],
+            "names": ["Sulf_beta", "Sulf-beta", "sulf_beta", "S-beta", "S_beta"],
             "material": "Sodium sulfate",
             "fractionO": 0.4506,
             "d17O": -1.46,
@@ -600,7 +845,7 @@
         },
         "SodSul_1": {
             "names": ["SodSul_1", "Na2SO4_1"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
             "d17O": null,
@@ -611,21 +856,21 @@
             "notes": ""
         },
         "SodSul_2": {
-            "names": ["SodSul_2", "Na2SO4", "Na2SO4_2"],
-            "material": "Sodium Sulfate",
+            "names": ["SodSul_2", "Na2SO4", "Na2SO4_2", "SodSul_2_Cent"],
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
-            "d17O": 3.1,
-            "d18O": 6.3,
+            "d17O": 3.69,
+            "d18O": 7.09,
             "d33S": 7.5,
-            "d34S": 11.6,
+            "d34S": 11.1,
             "d36S": 28.3,
             "R18": null,
-            "notes": "Current values from Savarino Lab Jan 2025; previous IsoLab values d17O: 4.2, d18O: 8.1, d34S: 11.6"
+            "notes": "d18O and d34S from UW as of 250304; d33S and d36S from Savarino Lab Jan 2025; for now d17O is d17O=0.52*d18O; d34S updated after 250903; d34S updated again 251110"
         },
         "SodSul_3": {
             "names": ["SodSul_3", "Na2SO4_3"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
             "d17O": null,
@@ -636,21 +881,21 @@
             "notes": ""
         },
         "SodSul_4": {
-            "names": ["SodSul_4", "Na2SO4_4"],
-            "material": "Sodium Sulfate",
+            "names": ["SodSul_4", "Na2SO4_4", "SodSul_4_Cent"],
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
-            "d17O": 1.7,
-            "d18O": 5.5,
+            "d17O": 3.92,
+            "d18O": 7.55,
             "d33S": 2.8,
-            "d34S": 2.6,
+            "d34S": 1.0,
             "d36S": 11.1,
             "R18": null,
-            "notes": "Current values from Savarino Lab Jan 2025; "
+            "notes": "d18O and d34S from UW as of 250304; d33S and d36S from Savarino Lab Jan 2025; for now d17O is d17O=0.52*d18O; d34S updated after 250903; d34S updated again 251110"
         },
         "SodSul_5": {
             "names": ["SodSul_5", "Na2SO4_5"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
             "d17O": null,
@@ -662,20 +907,20 @@
         },
         "SodSul_6": {
             "names": ["SodSul_6", "Na2SO4_6"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
-            "d17O": 5.7,
-            "d18O": 12.5,
+            "d17O": 7.68,
+            "d18O": 14.78,
             "d33S": 7.0,
-            "d34S": 11.0,
+            "d34S": 11.2,
             "d36S": 20.4,
             "R18": null,
-            "notes": "Current values from Savarino Lab Jan 2025; previous preliminary d34S value was 8.3"
+            "notes": "d18O and d34S from UW as of 250304; d33S and d36S from Savarino Lab Jan 2025; for now d17O is d17O=0.52*d18O; d34S updated after 250903; d34S updated again 251110"
         },
         "SodSul_7": {
             "names": ["SodSul_7", "Na2SO4_7"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
             "d17O": null,
@@ -687,16 +932,44 @@
         },
         "SodSul_8": {
             "names": ["SodSul_8", "Na2SO4_8"],
-            "material": "Sodium Sulfate",
+            "material": "Sodium sulfate",
             "fractionO": null,
             "fractionS": 0.22574,
-            "d17O": 2.8,
-            "d18O": 9.7,
+            "d17O": 6.23,
+            "d18O": 11.98,
             "d33S": -2.8,
-            "d34S": -7.0,
+            "d34S": -9.4,
             "d36S": -8.8,
             "R18": null,
-            "notes": "Current values from Savarino Lab Jan 2025; previous preliminary d34S was -9.5"
+            "notes": "d18O and d34S from UW as of 250304; d33S and d36S from Savarino Lab Jan 2025; for now d17O is d17O=0.52*d18O; d34S updated after 250903; d34S updated again 251110"
+        },
+        "S_MIF_1": {
+            "names": ["S_MIF_1"],
+            "material": "Sodium sulfate",
+            "fractionO": null,
+            "fractionS": 0.22574,
+            "d17O": null,
+            "d18O": 2.0,
+            "D17O": 4.4,
+            "d33S": 14.81,
+            "d34S": 10.26,
+            "d36S": null,
+            "R18": null,
+            "notes": "sulfur values from Geng et al 2019; oxygen values from Julien Witwicky email 2025-12-17"
+        },
+        "S_MIF_2": {
+            "names": ["S_MIF_2", "S_MIF_2_Cent"],
+            "material": "Sodium sulfate",
+            "fractionO": null,
+            "fractionS": 0.22574,
+            "d17O": null,
+            "d18O": 4.6,
+            "D17O": 3.7,
+            "d33S": 22.42,
+            "d34S": 21.53,
+            "d36S": null,
+            "R18": null,
+            "notes": "sulfur values from Geng et al 2019; oxygen values from Julien Witwicky email 2025-12-17"
         },
         "Ag2SO4":{
             "names": ["Ag2SO4"],
@@ -709,20 +982,20 @@
         },
         "CaSO4": {
             "names": ["CaSO4"],
-            "material": "Calcium Sulfate",
+            "material": "Calcium sulfate",
             "d34S": null,
             "fractionS": 0.23553,
             "notes": ""
         },
         "selenite": {
             "names": ["selenite"],
-            "material": "Calcium Sulfate Dihydrate",
+            "material": "Calcium sulfate dihydrate",
             "d34S": null,
             "fractionS": 0.18624,
             "notes": ""
         },
         "IAEAN1": {"names": ["IAEAN1", "IAEA_N_1", "IAEA-N-1"],
-          "material": "ammonium sulfate",
+          "material": "Ammonium sulfate",
           "index": [],
           "d15Nacc": 0.43,
           "percentN": 21.2,
@@ -832,8 +1105,8 @@
             "material": "",
             "dD": -1.3,
             "d18O": -1.52,
-            "D17O": null,
-            "notes": "dD and d18O from ampules"
+            "D17O": 57,
+            "notes": "dD and d18O from ampules; D17O is relative to USGS47, USGS45, and USGS50 on a single Mildred Hot Tee run 2025-10-06"
         },
         "USGS_A1": {
             "names": ["USGS_A1"],
@@ -864,7 +1137,7 @@
             "material": "",
             "dD": 32.8,
             "d18O": 4.95,
-            "D17O": null,
+            "D17O": 0,
             "notes": "dD and d18O from USGS"
         },
         "USGS53": {
@@ -894,18 +1167,26 @@
         "KD2": {
             "names": ["KD2"],
             "material": "Kona Deep drinking water, second batch",
-            "dD": null,
-            "d18O": null,
-            "D17O": null,
-            "notes": "Kona Deep drinking water - second batch"
+            "dD": 2.40,
+            "d18O": 1.09,
+            "D17O": -14,
+            "notes": "Kona Deep drinking water - second batch; all values relative to USGS50, USGS45, USGS47 from a single run on Mildred with the hot tee on 2025-10-06"
         },
         "HW": {
             "names": ["HW"],
             "material": "Hawaii Water",
-            "dD": null,
-            "d18O": null,
-            "D17O": null,
-            "notes": "DI water from Oahu, HI, Brian Popp's lab"
+            "dD": -23.40,
+            "d18O": -5.63,
+            "D17O": 29,
+            "notes": "DI water from Oahu, HI, Brian Popp's lab; all values relative to USGS50, USGS45, USGS47 from a single run on Mildred with the hot tee on 2025-10-06"
+        },
+        "CIW": {
+            "names": ["CIW"],
+            "material": "Carnegie Institute Water",
+            "dD": -41.35,
+            "d18O": -6.75,
+            "D17O": 29,
+            "notes": "all values relative to USGS50, USGS45, USGS47 from a single run on Mildred with the hot tee on 2025-10-06"
         },
         "PW": {
             "names": ["PW"],
